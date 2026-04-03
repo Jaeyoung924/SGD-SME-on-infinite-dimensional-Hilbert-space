@@ -1,0 +1,19 @@
+simulation:
+  noise_type: 'asymmetric' # 'rademacher', 'centered_exponential', 'uniform', 'asymmetric'
+  dimension_D: [5,10,20,30]
+  terminal_time_T: 1.0      # 고정 시간 T
+  trials: 5000000
+  q_decay_rate : 1
+  n_repeat : 10
+
+h_matrix:
+  # 사용할 행렬 타입 입력: "ar1", "identity", "tridiagonal"
+  type: "ar1"
+  # 필요한 파라미터를 다 적어두면, type에 맞는 것만 알아서 가져다 씁니다.
+  params:
+    rho: 0.8           # type이 "ar1"일 때 사용
+
+q_sequence:
+  type: "polynomial_decay"
+  params:
+    power: 1.0
